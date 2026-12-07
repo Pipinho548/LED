@@ -466,3 +466,6 @@
 @media (min-width: 861px){
   .produto-hero{ padding-top: calc(var(--nav-h) + var(--s-5)); }
 }
+
+/* telas de 320 px: "Infravermelho" cabe numa linha */
+@media (max-width: 359px){ .produto-detalhe-info h1{ font-size: 34px; } }

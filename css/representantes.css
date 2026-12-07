@@ -209,3 +209,7 @@
     padding: var(--s-5);
   }
 }
+
+/* celular: o e-mail e o título do painel não passam da tela */
+@media (max-width: 480px){ .rep-contact-row span{ min-width: 0; overflow-wrap: anywhere; } }
+@media (max-width: 359px){ .rep-panel h3{ font-size: 22px; } }
