@@ -12,9 +12,12 @@
 
   // dados de quem já tem representante — troque/adicione estados aqui
   // conforme forem fechando novos escritórios de representação
-  // 21/10/2026: sem representante por enquanto (a DH saiu do site a pedido do Felipe).
-  // Todos os estados mostram a fábrica. Pra voltar a ter, é só cadastrar aqui: { RS: {...} }
-  var STATE_REPS = {};
+  // 07/12/2026: RS é da DH Representações (Palmer Bueno) e PR é do Bruno Demarchiori
+  // (Arapongas). Os outros estados mostram a fábrica. O e-mail é opcional.
+  var STATE_REPS = {
+    RS: { office: 'DH Representações', city: 'Palmer Bueno, representante comercial · Lagoa Vermelha, RS', phone: '(54) 99987-6260', whatsapp: '5554999876260', email: 'palmer@dh.ind.br' },
+    PR: { office: 'Demarchiori & Cia', city: 'Bruno Demarchiori, representante comercial · Arapongas, PR', phone: '(43) 99129-3907', whatsapp: '5543991293907' }
+  };
 
   // dados da fábrica — usados como alternativa pros estados que ainda não têm representante
   // (21/10/2026: telefone fixo novo; o WhatsApp é o celular do comercial)
@@ -40,7 +43,7 @@
       html += '<div class="rep-city">' + rep.city + '</div>';
       html += '<div class="rep-contacts">';
       html += contactRow(ICON_WHATS, 'WhatsApp', 'https://wa.me/' + rep.whatsapp);
-      html += contactRow(ICON_MAIL, rep.email, 'mailto:' + rep.email);
+      if (rep.email) html += contactRow(ICON_MAIL, rep.email, 'mailto:' + rep.email);
       html += contactRow(ICON_PHONE, rep.phone, 'tel:' + rep.phone.replace(/\D/g,''));
       html += '</div>';
     } else {
